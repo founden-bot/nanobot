@@ -245,6 +245,18 @@ describe("Settings providers", () => {
     expect(screen.getByRole("dialog", { name: "Custom" })).toBe(dialog);
   });
 
+  it("offers GenMagic in the provider picker", async () => {
+    const user = userEvent.setup();
+    const payload = settingsPayload();
+    payload.providers = [{ name: "genmagic", label: "GenMagic", configured: false }];
+    renderProviderManager({ initialSection: "models", initialSettings: payload });
+    await user.click(screen.getByRole("button", { name: "Add provider" }));
+    await user.type(screen.getByRole("combobox", { name: "Search providers" }), "GenMagic");
+    await user.click(screen.getByRole("option", { name: "GenMagic" }));
+    expect(screen.getByRole("dialog", { name: "GenMagic" })).toBeVisible();
+    expect(screen.getByPlaceholderText("Enter API key")).toBeInTheDocument();
+  });
+
   it("adds a built-in provider only after saving and returns focus to its management row", async () => {
     const user = userEvent.setup();
     const payload = settingsPayload();

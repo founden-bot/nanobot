@@ -581,6 +581,10 @@ def _extract_model_rows(
             model_type = cast(dict[str, object], raw_row).get("type")
             if model_type is not None and model_type not in allowed_types:
                 continue
+        if spec is not None and spec.name == "genmagic" and isinstance(raw_row, dict):
+            category = cast(dict[str, object], raw_row).get("category")
+            if category is not None and category != "text":
+                continue
         row = _model_row_payload(cast(object, raw_row), spec=spec)
         if row is None or row["id"] in seen:
             continue

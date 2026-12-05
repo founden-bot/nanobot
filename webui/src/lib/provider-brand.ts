@@ -177,6 +177,7 @@ const PROVIDER_BRANDS: Record<string, ProviderBrand> = {
   ]),
   exa: { ...brand("exa.ai", "#5B5BF6", "E"), logoLayout: "tile" },
   gemini: brand("gemini.google.com", "#4285F4", "G", [geminiLogo]),
+  genmagic: brand("genmagic.co", "#1D74F5", "GM"),
   github_copilot: brand("github.com", "#24292F", "GH", [
     "https://raw.githubusercontent.com/primer/octicons/main/icons/copilot-24.svg",
   ]),

@@ -346,6 +346,18 @@ PROVIDERS: tuple[ProviderSpec, ...] = (
         strip_model_prefixes=("aimlapi_gateway",),
         model_catalog_types=("openai/chat-completions",),
     ),
+    # GenMagic: pay-as-you-go multi-model OpenAI-compatible gateway.
+    # Catalog IDs (e.g. anthropic/claude-sonnet-4-6) are sent unchanged.
+    _openai_gateway(
+        name="genmagic",
+        keywords=("genmagic",),
+        env_key="GENMAGIC_API_KEY",
+        request_apis=("chat_completions",),
+        display_name="GenMagic",
+        detect_by_base_keyword="genmagic",
+        default_api_base="https://genmagic.co/api/v1",
+        strip_model_prefixes=("genmagic",),
+    ),
     _OPENCODE_ZEN,
     # Compatibility alias for configs that already used providers.opencodeZen.
     replace(
