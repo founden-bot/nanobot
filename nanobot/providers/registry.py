@@ -350,6 +350,16 @@ PROVIDERS: tuple[ProviderSpec, ...] = (
         detect_by_base_keyword="edenai",
         default_api_base="https://api.edenai.run/v3",
     ),
+    # GenMagic: OpenAI-compatible gateway. Models use the "provider/model"
+    # naming scheme (including permanent ":free" models); the full id is sent upstream.
+    _openai_gateway(
+        name="genmagic",
+        keywords=("genmagic",),
+        env_key="GENMAGIC_API_KEY",
+        display_name="GenMagic",
+        detect_by_base_keyword="genmagic",
+        default_api_base="https://genmagic.co/api/v1",
+    ),
     # Keep the built-in key distinct from existing custom providers named aimlapi.
     # The gateway's catalog IDs, including aimlapi/dynamic-router, are sent unchanged.
     _openai_gateway(
